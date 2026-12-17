@@ -797,6 +797,7 @@ footer{background:#000;color:var(--ash);font-size:12px;line-height:16px;padding:
 const CONFIG = {
   brand: "Studio QL",
   email: "studioql@outlook.fr",   // adresse qui reçoit les demandes du formulaire
+  formId: "05928fa9af7e31b3a9304cd2f8a379fc", // alias FormSubmit de cette adresse : évite de l'exposer aux robots spammeurs
   prenom: "Quentin",
   nom: "LUCAS",
   titre: "Ingénieur informatique",
@@ -1283,7 +1284,7 @@ if (TOUCH) $$('[data-touch]').forEach(el => el.textContent = el.dataset.touch);
    FORMULAIRE — envoi par FormSubmit (formsubmit.co) vers CONFIG.email
    ========================================================== */
 const form = $('#form');
-form.action = 'https://formsubmit.co/' + CONFIG.email;
+form.action = 'https://formsubmit.co/' + (CONFIG.formId || CONFIG.email);
 form.addEventListener('submit', e => {
   const nom = form.nom.value.trim(), mail = form.email.value.trim();
   if (!nom || !/^\S+@\S+\.\S+$/.test(mail)) { e.preventDefault(); (nom ? form.email : form.nom).focus(); return; }
